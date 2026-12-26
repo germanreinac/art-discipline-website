@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "23 * * * *" # hourly: picks up new Substack posts and Gumroad products
+    # Weekly, late Sunday (UTC). Substack often refuses GitHub's servers, so new
+    # posts normally arrive through a separate weekly task that pushes data/.
+    - cron: "43 22 * * 0"
   workflow_dispatch: # "Run workflow" button for instant updates
 
 permissions:
@@ -30,8 +32,7 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm run sync
-      # Keep a copy of new posts in the repo. This also counts as activity, so
-      # GitHub never pauses the hourly schedule for an inactive repo.
+      # Keep a copy of new posts in the repo.
       - name: Save new posts
         run: |
           if ! git diff --quiet data; then

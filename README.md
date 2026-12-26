@@ -8,7 +8,7 @@ A branded home for the **Art Discipline** newsletter. You keep writing on Substa
 2. `npm run build` turns that into a static site in `dist/`.
 3. A GitHub Action runs both on every push to `main`, and once a week, then publishes to GitHub Pages. Substack often refuses GitHub's servers (403), so a scheduled Claude task also runs the sync every Sunday night and pushes any new post. When new posts arrive, it saves them in `data/`, which also keeps a backup of every issue.
 
-**Publishing a new issue takes no extra work.** Post on Substack as usual and it shows up here after the Sunday night check. For an instant update, open the repo's **Actions** tab, pick **Build and deploy site** and press **Run workflow**.
+**Publishing a new issue takes no extra work.** Post on Substack as usual and it shows up here after the Sunday night check. To publish sooner, ask Claude to run the sync, or run `npm run sync` on your own computer and push `data/`. The **Run workflow** button in GitHub also tries, but Substack refuses it most of the time.
 
 No dependencies: just Node 22.
 
